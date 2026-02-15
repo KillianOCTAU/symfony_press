@@ -1,0 +1,78 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Articles - Administration - SymfonyPress{% endblock %}
+
+{% block content %}
+    <main>
+        <header>
+            <h1>Gestion des articles</h1>
+            <nav aria-label="Actions">
+                <ul>
+                    <li>
+                        <a href="{{ path('admin_article_new') }}" class="btn btn-primary">
+                            + Créer un article
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('home') }}">← Retour au site</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        {% if articles|length > 0 %}
+            <section class="articles-admin">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Catégorie</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for article in articles %}
+                            <tr>
+                                <td>{{ article.title }}</td>
+                                <td>
+                                    {% if article.category %}
+                                        {{ article.category.name }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if article.createdAt %}
+                                        <time datetime="{{ article.createdAt|date('Y-m-d') }}">
+                                            {{ article.createdAt|date('d/m/Y') }}
+                                        </time>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <nav aria-label="Actions article">
+                                        <ul>
+                                            <li>
+                                                <a href="{{ path('admin_article_edit', { id: article.id }) }}" class="btn btn-edit">
+                                                    Éditer
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <form method="POST" action="{{ path('admin_article_delete', { id: article.id }) }}" style="display: inline;">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ article.id) }}">
+                                                    <button class="btn btn-delete" onclick="return confirm('Êtes-vous sûr ?')">
+                                                        Supprimer
+                                                    </button>
+                                                </form>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% else %}
+            <p role="alert">Aucun article pour le moment.</p>
+        {% endif %}
+    </main>
+{% endblock %}

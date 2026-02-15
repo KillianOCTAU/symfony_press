@@ -1,0 +1,25 @@
+<header>
+    <nav aria-label="Navigation principale">
+        <ul>
+            <li>
+                <a href="{{ path('home') }}" aria-current="page">SymfonyPress</a>
+            </li>
+            {% if app.user %}
+                <li>Bienvenue {{ app.user.name }}</li>
+                <li>
+                    <a href="{{ path('admin_article_index') }}">Admin</a>
+                </li>
+                <li>
+                    <a href="{{ path('app_logout') }}">Déconnexion</a>
+                </li>
+            {% else %}
+                <li>
+                    <a href="{{ path('app_login') }}">Connexion</a>
+                </li>
+                <li>
+                    <a href="{{ path('app_register') }}">Inscription</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>

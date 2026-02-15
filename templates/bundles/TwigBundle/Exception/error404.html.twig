@@ -1,0 +1,22 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Page non trouvée - SymfonyPress{% endblock %}
+
+{% block content %}
+    <main>
+        <section class="error-page">
+            <header>
+                <h1>Page non trouvée (404)</h1>
+            </header>
+
+            <article>
+                <p>La page que vous recherchez n'existe pas ou a été déplacée.</p>
+                <nav aria-label="Navigation">
+                    <ul>
+                        <li><a href="{{ path('home') }}">← Retour à l'accueil</a></li>
+                    </ul>
+                </nav>
+            </article>
+        </section>
+    </main>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Connexion - SymfonyPress{% endblock %}
+
+{% block content %}
+    <main>
+        <section class="auth-form">
+            <header>
+                <h1>Connexion</h1>
+            </header>
+
+            {% if error %}
+                <div role="alert" class="alert alert-error">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_login') }}">
+                <div class="form-group">
+                    <label for="inputEmail" class="form-label">E-mail</label>
+                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="inputPassword" class="form-label">Mot de passe</label>
+                    <input type="password" name="password" id="inputPassword" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+
+            <p>
+                Pas encore inscrit ? <a href="{{ path('app_register') }}">Créer un compte</a>
+            </p>
+        </section>
+    </main>
+{% endblock %}

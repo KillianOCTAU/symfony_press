@@ -1,0 +1,22 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Erreur - SymfonyPress{% endblock %}
+
+{% block content %}
+    <main>
+        <section class="error-page">
+            <header>
+                <h1>Erreur serveur ({{ status_code }})</h1>
+            </header>
+
+            <article>
+                <p>Une erreur s'est produite sur le serveur. Veuillez réessayer plus tard.</p>
+                <nav aria-label="Navigation">
+                    <ul>
+                        <li><a href="{{ path('home') }}">← Retour à l'accueil</a></li>
+                    </ul>
+                </nav>
+            </article>
+        </section>
+    </main>
+{% endblock %}

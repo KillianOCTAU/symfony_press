@@ -1,0 +1,27 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Accès refusé - SymfonyPress{% endblock %}
+
+{% block content %}
+    <main>
+        <section class="error-page">
+            <header>
+                <h1>Accès refusé (403)</h1>
+            </header>
+
+            <article>
+                <p>Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
+                <nav aria-label="Navigation">
+                    <ul>
+                        <li><a href="{{ path('home') }}">← Retour à l'accueil</a></li>
+                        {% if app.user %}
+                            <li><a href="{{ path('app_logout') }}">Se déconnecter</a></li>
+                        {% else %}
+                            <li><a href="{{ path('app_login') }}">Se connecter</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </article>
+        </section>
+    </main>
+{% endblock %}

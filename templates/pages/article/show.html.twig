@@ -1,0 +1,42 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ article.title }} - SymfonyPress{% endblock %}
+
+{% block content %}
+    <article>
+        <header>
+            <h1>{{ article.title }}</h1>
+            {% if article.author %}
+                <p>Par <strong>{{ article.author.name }}</strong></p>
+            {% endif %}
+            {% if article.category %}
+                <a href="{{ path('category_show', { slug: article.category.slug }) }}" class="tag">
+                    {{ article.category.name }}
+                </a>
+            {% endif %}
+            {% if article.createdAt %}
+                <time datetime="{{ article.createdAt|date('Y-m-d') }}">
+                    Publié le {{ article.createdAt|date('d F Y', locale='fr_FR') }}
+                </time>
+            {% endif %}
+        </header>
+
+        {% if article.image %}
+            <img src="{{ asset(article.image) }}" alt="{{ article.title }}" loading="lazy" width="800" height="600">
+        {% endif %}
+
+        <section class="article-content">
+            {{ article.content|nl2br }}
+        </section>
+
+        <footer>
+            <nav aria-label="Navigation">
+                <ul>
+                    <li>
+                        <a href="{{ path('home') }}">← Retour à l'accueil</a>
+                    </li>
+                </ul>
+            </nav>
+        </footer>
+    </article>
+{% endblock %}

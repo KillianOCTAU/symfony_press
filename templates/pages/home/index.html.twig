@@ -1,0 +1,34 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Accueil - SymfonyPress{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Bienvenue sur SymfonyPress</h1>
+        <p>Découvrez nos derniers articles et tutoriels</p>
+    </section>
+
+    <section class="categories">
+        <h2>Catégories</h2>
+        <nav aria-label="Catégories">
+            <ul>
+                {% for category in categories %}
+                    <li>
+                        <a href="{{ path('category_show', { slug: category.slug }) }}" class="tag">
+                            {{ category.name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </section>
+
+    <section class="articles">
+        <h2>Articles récents</h2>
+        <div class="articles-grid">
+            {% for article in articles %}
+                {% include 'components/article_card.html.twig' %}
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

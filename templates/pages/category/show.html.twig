@@ -1,0 +1,37 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ category.name }} - SymfonyPress{% endblock %}
+
+{% block content %}
+    <section>
+        <header>
+            <h1>{{ category.name }}</h1>
+            {% if category.description %}
+                <p>{{ category.description }}</p>
+            {% endif %}
+        </header>
+
+        {% if category.articles|length > 0 %}
+            <section class="articles">
+                <h2>Articles dans cette catégorie</h2>
+                <div class="articles-grid">
+                    {% for article in category.articles %}
+                        {% include 'components/article_card.html.twig' %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% else %}
+            <p role="alert">Aucun article dans cette catégorie pour le moment.</p>
+        {% endif %}
+
+        <footer>
+            <nav aria-label="Navigation">
+                <ul>
+                    <li>
+                        <a href="{{ path('home') }}">← Retour à l'accueil</a>
+                    </li>
+                </ul>
+            </nav>
+        </footer>
+    </section>
+{% endblock %}
